@@ -60,8 +60,7 @@
     <header class="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-border bg-background px-4 lg:hidden">
         <h1 class="text-base font-semibold tracking-tight">{{ $title ?? config('app.name') }}</h1>
         <div class="flex items-center gap-1">
-            <x-ui.theme-toggle />
-            <a href="{{ route('profile.edit') }}" class="grid size-9 place-items-center rounded-full bg-muted text-xs font-medium">{{ $initials }}</a>
+            <a href="{{ route('profile.edit') }}" class="grid size-10 place-items-center rounded-full bg-muted text-xs font-medium transition-colors duration-150 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Settings">{{ $initials }}</a>
         </div>
     </header>
 
@@ -71,7 +70,6 @@
             <div class="mb-6 flex items-center justify-between gap-4">
                 <h1 class="hidden text-2xl font-semibold tracking-[-0.02em] lg:block">{{ $title ?? '' }}</h1>
                 <div class="flex items-center gap-2">
-                    <div class="hidden lg:block"><x-ui.theme-toggle /></div>
                     {{ $actions ?? '' }}
                 </div>
             </div>

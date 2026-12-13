@@ -96,4 +96,41 @@ class ProfileTest extends TestCase
 
         $this->assertNotNull($user->fresh());
     }
+
+    public function test_theme_and_color_mode_persist_across_pages(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this
+            ->actingAs($user)
+            ->putJson('/profile/theme', [
+                'theme' => 'crimson',
+                'color_mode' => 'dark',
+            ]);
+
+        $response->assertNoContent();
+
+        $user->refresh();
+        $this->assertSame('crimson', $user->theme);
+        $this->assertSame('dark', $user->color_mode);
+
+        $this->actingAs($user)
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertSee('data-theme="crimson"', false)
+            ->assertSee('data-mode="dark"', false);
+    }
+
+    public function test_invalid_theme_or_color_mode_is_rejected(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->putJson('/profile/theme', [
+                'theme' => 'invalid',
+                'color_mode' => 'neon',
+            ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['theme', 'color_mode']);
+    }
 }
