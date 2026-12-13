@@ -1,5 +1,6 @@
 :root,
 [data-theme] {
+  color-scheme: light;
   --background: #FFFFFF;
   --foreground: #09090B;
   --card: #FAFAFA;
@@ -16,6 +17,7 @@
   --accent-foreground: #18181B;
   --ring: #A1A1AA;
   --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
   --success-bg: #DCFCE7;  --success-fg: #166534;
   --warning-bg: #FEF3C7;  --warning-fg: #92400E;
   --danger-bg: #FEE2E2;   --danger-fg: #991B1B;
@@ -27,6 +29,7 @@
 }
 
 [data-mode="dark"] {
+  color-scheme: dark;
   --background: #09090B;
   --foreground: #FAFAFA;
   --card: #18181B;
@@ -43,6 +46,7 @@
   --accent-foreground: #FAFAFA;
   --ring: #52525B;
   --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
   --success-bg: #052E16;  --success-fg: #86EFAC;
   --warning-bg: #451A03;  --warning-fg: #FCD34D;
   --danger-bg: #450A0A;   --danger-fg: #FCA5A5;

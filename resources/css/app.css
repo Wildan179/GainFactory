@@ -24,6 +24,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -38,6 +39,7 @@
 
 @layer base {
   * { border-color: var(--border); }
-  body { font-size: 14px; }
+  html, body { overflow-x: hidden; }
+  body { font-size: 14px; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
   [x-cloak] { display: none !important; }
 }
