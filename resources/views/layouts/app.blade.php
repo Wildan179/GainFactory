@@ -92,12 +92,20 @@
                 </div>
             @endif
 
-            @if (session('status'))
+            @php
+                $flashMap = [
+                    'profile-updated' => 'Profile details saved.',
+                    'password-updated' => 'Password updated.',
+                    'verification-link-sent' => 'Verification link sent.',
+                ];
+                $statusText = session('status') ? ($flashMap[session('status')] ?? session('status')) : null;
+            @endphp
+            @if ($statusText)
                 <div x-data="{ show: true }" x-show="show"
                      class="mb-4 flex items-center justify-between gap-3 rounded-lg border border-border bg-[var(--success-bg)] px-3.5 py-2.5 text-sm text-[var(--success-fg)]">
                     <div class="flex min-w-0 items-center gap-2">
                         <x-ui.icon name="check-circle-2" class="size-4 shrink-0" />
-                        <span class="truncate">{{ session('status') }}</span>
+                        <span class="truncate">{{ $statusText }}</span>
                     </div>
                     <button type="button" @click="show = false" aria-label="Dismiss"
                         class="grid size-7 shrink-0 place-items-center rounded-md opacity-70 transition-opacity duration-150 hover:opacity-100">
