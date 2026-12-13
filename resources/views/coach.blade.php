@@ -2,38 +2,59 @@
     <x-slot:title>AI Coach</x-slot:title>
 
     <div x-data="coachChat(@js($messages), @js(route('coach.message')))" class="mx-auto max-w-3xl">
-        <x-ui.card class="!p-0">
+        <x-ui.card padding="none">
+            {{-- Header strip --}}
+            <div class="flex items-center justify-between gap-3 border-b border-border px-4 py-3 lg:px-6">
+                <div class="flex items-center gap-2.5">
+                    <span class="grid size-8 place-items-center rounded-md border border-border bg-background text-primary">
+                        <x-ui.icon name="sparkles" class="size-4" />
+                    </span>
+                    <div>
+                        <p class="text-sm font-semibold leading-none">Training coach</p>
+                        <p class="mt-1 text-xs text-muted-foreground">Context-aware from your sessions, PRs, and body weight</p>
+                    </div>
+                </div>
+            </div>
+
             {{-- Messages --}}
-            <div x-ref="scroller" class="h-[55vh] space-y-3 overflow-y-auto p-4 lg:h-[60vh] lg:p-6">
-                <p x-show="messages.length === 0" x-cloak class="py-10 text-center text-sm text-muted-foreground">
-                    Ask about your training. The coach sees your recent sessions, PRs, and body weight.
-                </p>
+            <div x-ref="scroller" class="h-[52vh] min-h-[280px] space-y-3 overflow-y-auto p-4 lg:h-[58vh] lg:p-6">
+                <div x-show="messages.length === 0" x-cloak class="flex h-full flex-col items-center justify-center py-8 text-center">
+                    <span class="grid size-11 place-items-center rounded-full bg-muted text-muted-foreground">
+                        <x-ui.icon name="message-square" class="size-5" />
+                    </span>
+                    <p class="mt-3 text-sm font-medium">Ask about your training</p>
+                    <p class="mt-1 max-w-sm text-[13px] text-muted-foreground">
+                        Get feedback on weekly volume, progressive overload, recovery, or your next workout.
+                    </p>
+                </div>
 
                 <template x-for="(m, i) in messages" :key="i">
                     <div class="flex" :class="m.role === 'user' ? 'justify-end' : 'justify-start'">
-                        <div class="max-w-[85%] whitespace-pre-wrap break-words rounded-lg px-3 py-2 text-sm"
+                        <div class="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5 text-sm leading-relaxed sm:max-w-[78%]"
                              :class="m.role === 'user'
-                                ? 'bg-primary text-primary-foreground'
-                                : (m.error ? 'border border-border bg-[var(--danger-bg)] text-[var(--danger-fg)]' : 'border border-border bg-card text-card-foreground')"
+                                ? 'rounded-tr-sm bg-primary text-primary-foreground'
+                                : (m.error
+                                    ? 'rounded-tl-sm border border-destructive/30 bg-[var(--danger-bg)] text-[var(--danger-fg)]'
+                                    : 'rounded-tl-sm border border-border bg-background text-foreground')"
                              x-text="m.content"></div>
                     </div>
                 </template>
 
                 <div x-show="loading" x-cloak class="flex justify-start">
-                    <div class="flex items-center gap-1 rounded-lg border border-border bg-card px-3 py-3">
-                        <span class="size-1.5 animate-bounce rounded-full bg-muted-foreground"></span>
-                        <span class="size-1.5 animate-bounce rounded-full bg-muted-foreground [animation-delay:150ms]"></span>
-                        <span class="size-1.5 animate-bounce rounded-full bg-muted-foreground [animation-delay:300ms]"></span>
+                    <div class="flex items-center gap-1.5 rounded-2xl rounded-tl-sm border border-border bg-background px-4 py-3">
+                        <span class="size-1.5 animate-pulse rounded-full bg-muted-foreground"></span>
+                        <span class="size-1.5 animate-pulse rounded-full bg-muted-foreground [animation-delay:150ms]"></span>
+                        <span class="size-1.5 animate-pulse rounded-full bg-muted-foreground [animation-delay:300ms]"></span>
                     </div>
                 </div>
             </div>
 
             {{-- Input --}}
-            <div class="border-t border-border p-4 lg:p-6">
+            <div class="border-t border-border bg-card p-4 lg:p-5">
                 <div class="mb-3 flex flex-wrap gap-2">
                     @foreach (['Review my week', 'When should I add weight?', 'Suggest my next session'] as $chip)
                         <button type="button" x-on:click="send(@js($chip))" :disabled="loading"
-                            class="h-9 rounded-full border border-input px-3 text-sm transition-colors duration-150 hover:bg-accent disabled:opacity-50">
+                            class="min-h-10 cursor-pointer rounded-full border border-input bg-background px-3.5 text-xs font-medium text-foreground transition-colors duration-150 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 sm:text-sm">
                             {{ $chip }}
                         </button>
                     @endforeach
@@ -41,11 +62,14 @@
 
                 <form @submit.prevent="send(input)" class="flex gap-2">
                     <input type="text" x-model="input" maxlength="500" placeholder="Ask your coach..." aria-label="Message"
-                        class="h-10 min-w-0 flex-1 rounded-md border border-input bg-transparent px-3 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                    <x-ui.button type="submit" x-bind:disabled="loading || !input.trim()">Send</x-ui.button>
+                        class="h-11 min-w-0 flex-1 rounded-md border border-input bg-background px-3.5 text-sm placeholder:text-muted-foreground transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                    <x-ui.button type="submit" x-bind:disabled="loading || !input.trim()">
+                        <x-ui.icon name="send" class="size-4" />
+                        <span class="hidden sm:inline">Send</span>
+                    </x-ui.button>
                 </form>
 
-                <p class="mt-3 text-xs text-muted-foreground">AI advice isn't a substitute for a coach or doctor.</p>
+                <p class="mt-2.5 text-xs text-muted-foreground">AI advice isn't a substitute for a coach or doctor.</p>
             </div>
         </x-ui.card>
     </div>

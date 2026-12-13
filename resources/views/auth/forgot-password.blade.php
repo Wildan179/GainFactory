@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-guest-layout title="Forgot password">
     <div class="mb-6 space-y-1">
         <h1 class="text-2xl font-semibold tracking-[-0.02em]">Forgot password</h1>
         <p class="text-[13px] text-muted-foreground">Enter your email and we'll send you a reset link.</p>
@@ -15,6 +15,6 @@
     </form>
 
     <p class="mt-6 text-center text-sm text-muted-foreground">
-        <a href="{{ route('login') }}" class="font-medium text-foreground hover:underline">Back to log in</a>
+        <a href="{{ route('login') }}" class="font-medium text-foreground underline-offset-4 hover:underline">Back to log in</a>
     </p>
 </x-guest-layout>

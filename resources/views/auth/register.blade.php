@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-guest-layout title="Register">
     <div class="mb-6 space-y-1">
         <h1 class="text-2xl font-semibold tracking-[-0.02em]">Create account</h1>
         <p class="text-[13px] text-muted-foreground">Start tracking your workouts.</p>
@@ -17,6 +17,6 @@
 
     <p class="mt-6 text-center text-sm text-muted-foreground">
         Already have an account?
-        <a href="{{ route('login') }}" class="font-medium text-foreground hover:underline">Log in</a>
+        <a href="{{ route('login') }}" class="font-medium text-foreground underline-offset-4 hover:underline">Log in</a>
     </p>
 </x-guest-layout>

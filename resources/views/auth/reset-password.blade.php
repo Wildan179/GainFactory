@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-guest-layout title="Reset password">
     <div class="mb-6 space-y-1">
         <h1 class="text-2xl font-semibold tracking-[-0.02em]">Reset password</h1>
         <p class="text-[13px] text-muted-foreground">Choose a new password.</p>
