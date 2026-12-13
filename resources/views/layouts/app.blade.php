@@ -15,17 +15,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ isset($title) ? $title.' · ' : '' }}{{ config('app.name') }}</title>
-    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
+    <title>{{ isset($title) ? $title.' · ' : '' }}Gain Factory</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('icon-192.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-background font-sans text-foreground antialiased">
 
     <aside class="fixed inset-y-0 left-0 hidden w-60 flex-col border-r border-border bg-background lg:flex">
-        <div class="flex h-16 items-center gap-3 px-5">
-        <x-ui.logo />
-        <span class="font-semibold tracking-tight">{{ config('app.name') }}</span>
-        </div>
+        <a href="{{ route('dashboard') }}" class="flex h-16 items-center px-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <x-ui.logo />
+        </a>
 
         <nav class="flex-1 space-y-1 px-3 py-2">
             @foreach ($nav as [$label, $route, $icon])
@@ -57,9 +58,12 @@
     </aside>
 
     {{-- Mobile header --}}
-    <header class="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-border bg-background px-4 lg:hidden">
-        <h1 class="text-base font-semibold tracking-tight">{{ $title ?? config('app.name') }}</h1>
-        <div class="flex items-center gap-1">
+    <header class="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-border bg-background/95 px-4 backdrop-blur-sm lg:hidden">
+        <a href="{{ route('dashboard') }}" class="flex min-w-0 items-center gap-2.5">
+            <x-ui.logo variant="icon" size="sm" />
+            <h1 class="truncate text-base font-semibold tracking-tight">{{ $title ?? 'Gain Factory' }}</h1>
+        </a>
+        <div class="flex shrink-0 items-center gap-1">
             <a href="{{ route('profile.edit') }}" class="grid size-10 place-items-center rounded-full bg-muted text-xs font-medium transition-colors duration-150 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Settings">{{ $initials }}</a>
         </div>
     </header>
